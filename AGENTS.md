@@ -76,6 +76,8 @@ The PR title decides the release, so pick its type deliberately:
 - CI publishes both packages and pushes the `vX.Y.Z` tag. Never create tags or publish by hand.
 - After publishing, a bot moves `sandbox`, `api` and `web` to the new version. Nobody opens a bump PR.
 
+- **Dependabot** (`.github/dependabot.yml`, platform#22) proposes third-party updates weekly, one grouped PR per ecosystem: GitHub Actions as `ci(deps): …`, and the .NET and TypeScript packages' dependencies as `build(deps): …`, so none of them publishes a release. It ignores `@biomejs/biome`, pinned to `platform`'s `biome.json`, and major versions of `Microsoft.*`.
+
 ## Commits, branches and PRs
 
 - **Always ask the user before creating a branch, committing or pushing.** Show the commit message when you ask.
