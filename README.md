@@ -31,7 +31,7 @@ In the diagram, dashed lines are packages delivered to their consumers. Solid li
 1. A field is added or changed in a `.proto` file through a pull request. Anyone can open it; Filip reviews it.
 2. CI runs `buf lint` and `buf breaking`. A breaking change fails the PR unless its title marks it with `!`, as in `feat!: rename sandbox status`.
 3. Merging publishes a release of both packages. The version comes from the PR title (see [Versioning](#versioning)).
-4. A bot moves `sandbox`, `api` and `web` to the new version. In each one it builds and runs the tests, then pushes `build(deps): bump contracts to X.Y.Z` to `main`. Nobody writes a bump PR.
+4. A bot moves `sandbox`, `api` and `web` to the new version. In each one it builds and runs the tests, then pushes `build: bump contracts to X.Y.Z` to `main`. Nobody writes a bump PR.
 5. If a repo no longer builds, which only a breaking change can cause, the bot opens a PR there instead, and that repo's owner fixes the code in it.
 
 ## Why one schema
