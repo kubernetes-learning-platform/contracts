@@ -33,6 +33,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.4",
     "@bufbuild/protoc-gen-es": "^2.17.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }
