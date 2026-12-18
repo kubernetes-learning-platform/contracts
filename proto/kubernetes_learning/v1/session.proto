@@ -156,12 +156,19 @@ enum SessionPhase {
   SESSION_PHASE_FAILED = 6;
 }
 
-// What a starting session waits for. The warm pool's sandboxes already run their cluster, so there is one wait for the sandbox.
+// What a starting session waits for, in this order: WAITING_FOR_SANDBOX, CONNECTING, CREATING_NODES, STARTING_CONTROL_PLANE, JOINING_WORKERS, then APPLYING_SCENARIO when it has one.
 enum StartingStep {
   STARTING_STEP_UNSPECIFIED = 0;
+  // envmgr is creating the sandbox.
   STARTING_STEP_WAITING_FOR_SANDBOX = 1;
   // api is opening Connect to the sandbox.
   STARTING_STEP_CONNECTING = 2;
+  // The node containers are starting: CLUSTER_PHASE_BOOTING.
+  STARTING_STEP_CREATING_NODES = 4;
+  // The nodes run, and the control plane is starting: CLUSTER_PHASE_NODES_UP.
+  STARTING_STEP_STARTING_CONTROL_PLANE = 5;
+  // The control plane is ready, and the workers are joining: CLUSTER_PHASE_CONTROL_PLANE_READY.
+  STARTING_STEP_JOINING_WORKERS = 6;
   // The scenario runner is sending the scenario's files and applying its first step.
   STARTING_STEP_APPLYING_SCENARIO = 3;
 }

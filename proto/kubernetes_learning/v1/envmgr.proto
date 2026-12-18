@@ -7,7 +7,7 @@ import "kubernetes_learning/v1/harness.proto";
 
 // envmgr's gRPC service, which api and the sbx dev CLI call. In real mode, api starts and tears down sandboxes through the work queue in jobs.proto instead of CreateSandbox and DestroySandbox.
 service EnvironmentManagerService {
-  // Takes a sandbox from the warm pool, or clones one from the template.
+  // Creates a sandbox and returns it while its cluster is still booting.
   rpc CreateSandbox(CreateSandboxRequest) returns (CreateSandboxResponse);
   // Stops and deletes a sandbox, and frees its address and token.
   rpc DestroySandbox(DestroySandboxRequest) returns (DestroySandboxResponse);
@@ -36,7 +36,7 @@ enum SandboxPhase {
   SANDBOX_PHASE_UNSPECIFIED = 0;
   // The VM or its cluster is starting.
   SANDBOX_PHASE_BOOTING = 1;
-  // The cluster is ready and the sandbox waits in the warm pool.
+  // The cluster is ready.
   SANDBOX_PHASE_READY = 2;
   // A session holds it.
   SANDBOX_PHASE_IN_USE = 3;

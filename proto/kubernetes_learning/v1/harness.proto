@@ -91,13 +91,15 @@ message ClusterStatus {
   string message = 2;
 }
 
-// The cluster's boot stages.
+// The cluster's boot stages: BOOTING, NODES_UP, CONTROL_PLANE_READY, then READY. FAILED can follow any of the first three.
 enum ClusterPhase {
   CLUSTER_PHASE_UNSPECIFIED = 0;
   // The node containers are starting.
   CLUSTER_PHASE_BOOTING = 1;
-  // Every node container runs, and k3s is still joining them.
+  // Every node container runs, and the control plane is starting.
   CLUSTER_PHASE_NODES_UP = 2;
+  // The API server answers and cp is Ready, and the workers are joining.
+  CLUSTER_PHASE_CONTROL_PLANE_READY = 5;
   // Every node is Ready, and the harness streams the topology.
   CLUSTER_PHASE_READY = 3;
   // The cluster didn't come up; the message says why.
