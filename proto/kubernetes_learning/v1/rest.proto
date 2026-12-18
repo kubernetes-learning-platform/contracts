@@ -8,7 +8,23 @@ import "kubernetes_learning/v1/session.proto";
 
 // REST bodies use the proto3 JSON mapping, except the event pages, which are binary. A failed request returns Error as its body.
 
-// The body of POST /api/auth/login. The sign-in mechanism is still open; the design signs in with a name only.
+// The body of GET /api/auth/methods: the ways to sign in that this environment offers. Anyone can read it, so the login page shows the right buttons.
+message AuthMethods {
+  repeated AuthMethod methods = 1;
+}
+
+// One way to sign in.
+enum AuthMethod {
+  AUTH_METHOD_UNSPECIFIED = 0;
+  // A name only, through POST /api/auth/login. Local development only.
+  AUTH_METHOD_NAME = 1;
+  // Through GET /api/auth/login/github.
+  AUTH_METHOD_GITHUB = 2;
+  // Through GET /api/auth/login/google.
+  AUTH_METHOD_GOOGLE = 3;
+}
+
+// The body of POST /api/auth/login. Signing in with a name only exists in local development; deployed sites use GitHub or Google.
 message LoginRequest {
   string display_name = 1;
 }

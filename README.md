@@ -60,7 +60,7 @@ All under `proto/kubernetes_learning/v1/`:
 | `topology.proto` | `Entity`, `Edge`, `TopologySnapshot`, `TopologyDiff`, `ClusterEvent`, `TrafficSample`, `Manifest` |
 | `view.proto` | `ViewIntent`: focus, highlight, annotate, show_config, clear |
 | `session.proto` | `ClientMessage` / `ServerMessage` for the browser socket, including `SessionStatus`, `HelperState`, helper questions (`AgentQuestion`, `AgentAnswer`) and `ScenarioProgress` |
-| `rest.proto` | REST bodies: login, sessions, the scenario catalog and replay pages (`EventBatch`) |
+| `rest.proto` | REST bodies: sign-in and its methods, sessions, the scenario catalog and replay pages (`EventBatch`) |
 | `jobs.proto` | `ProvisionRequest`, `ProvisionResult`, `TeardownRequest` for the RabbitMQ work queue |
 
 Every file shares the package `kubernetes_learning.v1`, so a message name is unique across all of them. C# gets the namespace `KubernetesLearning.V1`; there are no file options.
