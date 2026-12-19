@@ -15,20 +15,20 @@ Part of [kubernetes-learning-platform](https://github.com/kubernetes-learning-pl
   <img src="assets/contracts-light.svg" width="100%" alt="The proto schema at the top publishes an npm package to web and NuGet packages to api, envmgr and the harness. Below, each boundary between those programs is labelled with the proto file that defines it: session and rest between web and api, envmgr between api and envmgr, harness between envmgr and the harness, and jobs through RabbitMQ.">
 </picture>
 
-The system consists of separate programs that exchange messages. This repository defines the structure of every one of those messages, once, in Protobuf.
+The system is several programs that send each other messages. This repo defines every one of those messages once, in Protobuf.
 
-The repository contains no runtime code. It produces two packages from the same schema:
+There is no runtime code here. The same schema becomes two packages:
 
 - a **NuGet** package for the .NET programs (`api`, `envmgr` and the `harness`)
 - an **npm** package for the TypeScript frontend (`web`)
 
-Other repositories do not define message types by hand. They install the package and use the generated types, so an incompatible change is caught at compile time.
+No other repo writes message types by hand. Each one installs its package and uses the generated types, so an incompatible change fails at compile time.
 
-In the diagram, dashed lines are packages delivered to their consumers. Solid lines are the boundaries between programs, labelled with the defining `.proto` file and the transport. `topology` messages are carried inside other messages from the harness to the browser, and `view` messages are carried inside `session` messages from `api` to the browser.
+In the diagram, a dashed line is a package going to a program that uses it. A solid line is a boundary between two programs, labelled with its `.proto` file and its transport. `topology` messages travel inside other messages, from the harness to the browser, and `view` messages travel inside `session` messages, from `api` to the browser.
 
 ### Change workflow
 
-1. A field is added or changed in a `.proto` file through a pull request. Anyone can open it; Filip reviews it.
+1. Someone adds or changes a field in a `.proto` file, in a pull request. Anyone can open one, and Filip reviews it.
 2. CI runs `buf lint` and `buf breaking`. A breaking change fails the PR unless its title marks it with `!`, as in `feat!: rename sandbox status`.
 3. Merging publishes a release of both packages. The version comes from the PR title (see [Versioning](#versioning)).
 4. A bot moves `sandbox`, `api` and `web` to the new version. In each one it builds and runs the tests, then pushes `build: bump contracts to X.Y.Z` to `main`. Nobody writes a bump PR.
