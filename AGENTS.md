@@ -30,7 +30,7 @@ contracts/
 ├── global.json                            # SDK 10.0
 ├── dotnet/KubernetesLearning.Contracts/   # NuGet; Grpc.Tools compiles ../../proto at build time
 ├── ts/                                    # npm package; src/index.ts re-exports src/gen/, which is never committed
-└── .github/workflows/                     # ci.yml calls platform's proto-ci.yml
+└── .github/workflows/                     # ci.yml uses platform's proto-ci action; pr.yml its PR checks
 ```
 
 Scripts, when there are any, go in `scripts/`.
@@ -46,7 +46,7 @@ You need the buf CLI (CI uses 1.75.0; `npx @bufbuild/buf@1.75.0` works without i
 - in `ts/`: `npx biome ci .`, `npm run build` and `npx tsc --noEmit`
 - `../platform/lint/sync.sh --check --dotnet --node .`, with `platform` at the commit in `.lint-sync`
 
-CI (`.github/workflows/ci.yml`) reports `ci / Protobuf checks`, required in the `main` ruleset. It also runs on title edits, because the title decides whether a break is allowed. `Grpc.Tools` 2.85.0 ships a universal macOS `protoc`, so the .NET build works on Apple silicon; don't go below it.
+CI (`.github/workflows/ci.yml`) reports `CI / Protobuf` and `pr.yml` reports `PR / Title`; the `main` ruleset requires `Protobuf` and `Title`. It also runs on title edits, because the title decides whether a break is allowed. `Grpc.Tools` 2.85.0 ships a universal macOS `protoc`, so the .NET build works on Apple silicon; don't go below it.
 
 **New proto files.** Add an `export * from "./gen/kubernetes_learning/v1/<file>_pb.js";` line to `ts/src/index.ts` for each one. The .NET project picks up every file under `proto/` by itself.
 

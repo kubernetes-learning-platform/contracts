@@ -117,7 +117,7 @@ contracts/
 │   └── src/
 │       ├── index.ts                   # re-exports each generated file
 │       └── gen/                       # generated, not committed
-└── .github/workflows/ci.yml           # calls platform's proto-ci.yml
+└── .github/workflows/                 # ci.yml uses platform's proto-ci action; pr.yml its PR checks
 ```
 
 ## Installing the packages
@@ -173,7 +173,7 @@ buf lint && buf format --diff --exit-code
 
 A new proto file needs an `export *` line in `ts/src/index.ts`; the .NET project picks it up by itself.
 
-On every PR, CI runs `platform`'s `proto-ci.yml`: the lint-copy check, buf lint, format and breaking checks, codegen, and both package builds.
+On every PR, CI runs `platform`'s `proto-ci` action: the lint-copy check, buf lint, format and breaking checks, codegen, and both package builds.
 
 ## Further reading
 
