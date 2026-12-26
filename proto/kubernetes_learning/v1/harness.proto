@@ -161,7 +161,7 @@ message ExecExit {
   Error error = 4;
 }
 
-// Opens a terminal as learner. A sandbox has at most 6 open: one more, or an id already in use, is answered with PtyClosed.
+// Opens a terminal as learner. A sandbox has at most 6 open: one more is answered with PtyClosed, and an id already in use is ignored.
 message PtyOpen {
   // Chosen by the sender, so terminals can share the connection.
   string pty_id = 1;
