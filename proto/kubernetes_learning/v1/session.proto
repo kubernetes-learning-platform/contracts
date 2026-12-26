@@ -22,6 +22,8 @@ message ClientMessage {
     ScenarioNext scenario_next = 9;
     StepReset step_reset = 10;
     Resync resync = 11;
+    TerminalOpen terminal_open = 12;
+    TerminalClose terminal_close = 13;
   }
 }
 
@@ -30,15 +32,34 @@ message ChatSend {
   string text = 1;
 }
 
-// Keystrokes for the learner's terminal. Refused with FORBIDDEN while the helper is acting and UNAVAILABLE while reconnecting.
+// Keystrokes for one of the learner's terminals. Refused with FORBIDDEN while the helper is acting, UNAVAILABLE while reconnecting and NOT_FOUND when the terminal isn't open.
 message TerminalInput {
   bytes data = 1;
+  // Empty for the main terminal, the learner's shell on the workstation. It's always there and can't be closed.
+  string terminal_id = 2;
 }
 
-// The learner's terminal changed size.
+// One of the learner's terminals changed size.
 message TerminalResize {
   uint32 cols = 1;
   uint32 rows = 2;
+  // Empty for the main terminal.
+  string terminal_id = 3;
+}
+
+// Opens another terminal. Answered with TerminalOpened, and refused like TerminalInput. A session has at most 6 terminals open, the main one included: one more, or an id already in use, is refused with CONFLICT.
+message TerminalOpen {
+  // Chosen by the browser, a UUID. An empty one is refused with INVALID_ARGUMENT.
+  string terminal_id = 1;
+  // The workstation when not set. Several terminals can be on the same machine.
+  Target target = 2;
+  uint32 cols = 3;
+  uint32 rows = 4;
+}
+
+// Closes a terminal and hangs up its shell. Answered with TerminalClosed. The main terminal is refused with INVALID_ARGUMENT.
+message TerminalClose {
+  string terminal_id = 1;
 }
 
 // Applies YAML edited in the inspector. Answered with ApplyResult, and refused like TerminalInput.
@@ -121,6 +142,9 @@ message ServerMessage {
     ApplyResult apply_result = 23;
     // A failed request that has no reply of its own, such as refused terminal input.
     Error error = 24;
+    TerminalOpened terminal_opened = 25;
+    TerminalClosed terminal_closed = 26;
+    TerminalExited terminal_exited = 27;
   }
 }
 
@@ -270,9 +294,29 @@ message AgentQuestionClosed {
   string answer_text = 2;
 }
 
-// Output for the learner's terminal: their shell's, or a command the helper or scenario runner runs, mirrored. The envelope's actor says which.
+// Output for one of the learner's terminals: its shell's, or a command the helper or scenario runner runs, mirrored in the main terminal. The envelope's actor says which.
 message TerminalOutput {
   bytes data = 1;
+  // Empty for the main terminal.
+  string terminal_id = 2;
+}
+
+// A terminal was opened, so every browser tab shows it. The main terminal is always there and never has one.
+message TerminalOpened {
+  string terminal_id = 1;
+  Target target = 2;
+}
+
+// A terminal was closed, so every browser tab drops it.
+message TerminalClosed {
+  string terminal_id = 1;
+}
+
+// A terminal's shell exited. The terminal stays open, and its next input or resize starts a new shell on the same machine.
+message TerminalExited {
+  // Empty for the main terminal.
+  string terminal_id = 1;
+  int32 exit_code = 2;
 }
 
 // A fault is active, so the graph marks its targets.

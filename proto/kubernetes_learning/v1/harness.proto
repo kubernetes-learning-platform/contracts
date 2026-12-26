@@ -70,6 +70,9 @@ message HarnessFrame {
     TopologyDiff diff = 26;
     // From the harness.
     ClusterEvent cluster_event = 27;
+
+    // To the harness.
+    PtyClose pty_close = 28;
   }
 }
 
@@ -158,12 +161,14 @@ message ExecExit {
   Error error = 4;
 }
 
-// Opens a terminal on the workstation: the learner's shell.
+// Opens a terminal as learner. A sandbox has at most 6 open: one more, or an id already in use, is answered with PtyClosed.
 message PtyOpen {
   // Chosen by the sender, so terminals can share the connection.
   string pty_id = 1;
   uint32 cols = 2;
   uint32 rows = 3;
+  // Not set or the workstation: the learner's shell. A node: ssh to it from the workstation.
+  Target target = 4;
 }
 
 // Input for a terminal.
@@ -183,6 +188,12 @@ message PtyResize {
   string pty_id = 1;
   uint32 cols = 2;
   uint32 rows = 3;
+}
+
+// Hangs up a terminal's shell. Answered with PtyClosed.
+message PtyClose {
+  // Empty hangs up every terminal, such as the ones an api that restarted left behind.
+  string pty_id = 1;
 }
 
 // A terminal's shell exited.
