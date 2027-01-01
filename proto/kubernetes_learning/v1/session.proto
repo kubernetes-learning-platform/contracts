@@ -95,7 +95,7 @@ message HintRequest {
   string step_id = 1;
 }
 
-// Moves past the current step, once it passed or when it is optional. ScenarioProgress then names the next step, with applying set until its starting state is in place.
+// Moves past the current step, once it passed or when it is optional. ScenarioProgress then names the next step, with applying set until its starting state is in place. After the last step there is none, and scenario_complete is set instead.
 message ScenarioNext {
   // The current step, so a repeated click is ignored.
   string step_id = 1;
