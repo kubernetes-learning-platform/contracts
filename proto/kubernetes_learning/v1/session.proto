@@ -95,13 +95,13 @@ message HintRequest {
   string step_id = 1;
 }
 
-// Moves past the current step, once it passed or when it is optional.
+// Moves past the current step, once it passed or when it is optional. ScenarioProgress then names the next step, with applying set until its starting state is in place. After the last step there is none, and scenario_complete is set instead.
 message ScenarioNext {
   // The current step, so a repeated click is ignored.
   string step_id = 1;
 }
 
-// Puts the cluster back to the step's starting state.
+// Puts the cluster back to the step's starting state. ScenarioProgress has applying set until that's done.
 message StepReset {
   string step_id = 1;
 }
@@ -348,6 +348,8 @@ message ScenarioProgress {
   uint32 hint_count = 9;
   // Every required step passed, so the lab shows the summary.
   bool scenario_complete = 10;
+  // The step's starting state is being applied after ScenarioNext or StepReset. No checks run until it's done, so checks is empty and step_passed isn't set.
+  bool applying = 11;
 }
 
 // A hint the learner opened. Replay shows it at the time it was opened.
